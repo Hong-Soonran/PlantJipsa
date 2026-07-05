@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물집사 | 장바구니</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="cart-page">
+    <!-- 상단 헤더 · 하단 푸터 · 로그인 모달은 js/ui/layout.js 와 js/ui/auth.js 가 자동으로 넣습니다 -->
+
+    <main class="container page-container">
+        <div class="section-title">
+            <h2>장바구니</h2>
+            <p>선택하신 소중한 식물들을 확인하세요.</p>
+        </div>
+
+        <div id="cart-content">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>상품 정보</th>
+                        <th>옵션</th>
+                        <th>수량</th>
+                        <th>소계</th>
+                        <th>관리</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items">
+                    <!-- 담은 상품 줄은 js/pages/cart.js가 채웁니다 -->
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>상품 금액</span>
+                    <span id="subtotal">₩0</span>
+                </div>
+                <div class="summary-row">
+                    <span>배송비</span>
+                    <span id="shipping-fee">₩3,000</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>총 결제 금액</span>
+                    <span id="total-amount">₩0</span>
+                </div>
+                <br>
+                <button class="nav-btn btn-primary" id="checkout-btn" style="width: 100%; padding: 1.2rem;">주문하기</button>
+            </div>
+        </div>
+
+        <div id="empty-cart" style="display: none; text-align: center; padding: 5rem;">
+            <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 2rem;">장바구니가 비어 있습니다.</p>
+            <a href="category.html" class="nav-btn btn-primary">쇼핑하러 가기</a>
+        </div>
+    </main>
+
+    <!-- 공통 스크립트 (순서 중요! 자세한 설명: docs/15-모듈-구조.md) -->
+    <script src="js/core/seed.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/products.js"></script>
+    <script src="js/ui/layout.js"></script>
+    <script src="js/ui/auth.js"></script>
+    <!-- 이 페이지 전용 스크립트 -->
+    <script src="js/pages/cart.js"></script>
+</body>
+</html>

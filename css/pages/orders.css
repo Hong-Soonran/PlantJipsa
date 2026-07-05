@@ -1,0 +1,87 @@
+/* ============================================================
+   orders.css — 주문 내역 페이지(orders.html) 전용 스타일
+   (주문 1건 = .order-card 하나)
+   ============================================================ */
+
+.order-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.order-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+}
+
+.order-date {
+    font-weight: 600;
+    margin-right: 0.8rem;
+}
+
+.order-id {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.7rem 0;
+}
+
+.order-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.order-item-info {
+    flex: 1;
+}
+
+.order-item-name {
+    font-weight: 600;
+}
+
+.order-item-meta {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.order-item-price {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.order-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.order-total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* --- 모바일: 카드 안쪽 여백 축소 --- */
+@media (max-width: 768px) {
+    .order-card { padding: 1.2rem 1.1rem; }
+    .order-card-head { flex-wrap: wrap; gap: 0.4rem; }
+    .order-item img { width: 50px; height: 50px; }
+}

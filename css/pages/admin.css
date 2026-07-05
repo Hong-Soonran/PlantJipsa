@@ -1,0 +1,329 @@
+/* ============================================================
+   admin.css — 관리자 페이지(admin.html) 전용 스타일
+   (좌측 메뉴, 상품 목록/작성 뷰, 리치 에디터, 카테고리/회원 관리)
+   ============================================================ */
+
+/* --- 좌측 메뉴 + 우측 내용 레이아웃 --- */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.admin-sidebar {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    position: sticky;
+    top: 100px;
+}
+
+.admin-nav-item {
+    text-align: left;
+    padding: 0.9rem 1.1rem;
+    border: none;
+    background: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.admin-nav-item:hover {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.admin-nav-item.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* 좌측에서 고른 항목만 보이게 */
+.admin-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+/* 상품 작성/수정 중에는 좌측 메뉴를 숨기고 본문을 넓게 사용 */
+body.editing-product .admin-sidebar { display: none; }
+body.editing-product .admin-layout { grid-template-columns: 1fr; }
+
+/* 섹션 머리말(제목 + 우측 버튼) */
+.admin-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* --- 상품 목록 뷰 --- */
+.admin-list-card {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease;
+}
+
+.admin-list-item:hover {
+    background: #f9f9f9;
+}
+
+.admin-list-item.is-paused { opacity: 0.7; }
+.admin-list-item.is-draft { border-left: 3px solid #3949ab; }
+
+/* --- 상품 작성/수정 뷰 (게시물 작성형 넓은 카드) --- */
+.product-editor-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.product-editor-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+.product-editor-form select {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    background: var(--white);
+}
+
+/* 작성 뷰 상단: 상세페이지처럼 (왼쪽 사진 + 오른쪽 정보) */
+.editor-top {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2rem;
+    margin-bottom: 1.8rem;
+}
+
+.editor-gallery {
+    background: var(--accent);
+    border-radius: 14px;
+    padding: 1.5rem;
+    height: fit-content;
+}
+
+.editor-detail { margin-bottom: 1.8rem; }
+
+/* 업로드한 사진 미리보기 썸네일 */
+.preview-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+/* --- 옵션 입력 행 (이름 + 추가금액 + 삭제) --- */
+.option-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    align-items: center;
+}
+
+.option-row .opt-name { flex: 2; }
+.option-row .opt-add { flex: 1; min-width: 110px; }
+
+.option-row input {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.option-row .opt-remove {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* --- 상세 설명 리치 에디터 (툴바 + 입력 영역) --- */
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    background: #faf9f8;
+}
+
+.ed-btn {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.ed-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+.ed-sep { width: 1px; height: 20px; background: var(--border); margin: 0 0.2rem; }
+
+/* 본문 입력 영역(contenteditable) */
+.rich-editor {
+    min-height: 220px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    padding: 1.1rem 1.2rem;
+    font-family: inherit;
+    line-height: 1.7;
+    overflow-y: auto;
+}
+
+.rich-editor:focus { outline: none; border-color: var(--primary); }
+.rich-editor:empty::before { content: attr(data-placeholder); color: var(--text-light); }
+.rich-editor img, .rich-editor video, .rich-editor iframe { max-width: 100%; border-radius: 8px; }
+
+/* --- 카테고리 관리 --- */
+.category-mgmt-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.category-add-form {
+    display: flex;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+}
+
+.category-add-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+/* 카테고리 순서 변경용 드래그 손잡이 */
+.cat-drag-handle {
+    cursor: grab;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0 0.4rem;
+    user-select: none;
+    transition: color 0.2s ease;
+}
+
+.cat-drag-handle:hover {
+    color: var(--primary);
+}
+
+.cat-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* 드래그 중인 행은 흐리게, 놓일 위치 행에는 윗선 표시 */
+.cat-item.dragging {
+    opacity: 0.4;
+}
+
+.cat-item.drag-over {
+    box-shadow: inset 0 3px 0 0 var(--primary);
+}
+
+/* --- 회원 관리 --- */
+.user-mgmt-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* 회원 표가 좁은 화면에서 넘칠 때 이 감싸개 안에서만 좌우 스크롤 */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    min-width: 560px;   /* 표가 짜부라지지 않게 최소폭 확보 (좁으면 가로 스크롤) */
+}
+
+.user-table th, .user-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.user-table th {
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* --- 좁은 화면 --- */
+@media (max-width: 992px) {
+    /* 좁은 화면에서는 좌측 메뉴를 위쪽 가로줄로 */
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .admin-nav-item {
+        flex: 1;
+        text-align: center;
+        min-width: 100px;
+    }
+    .product-editor-form .form-row { grid-template-columns: 1fr; gap: 0; }
+    .editor-top { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+    .option-row { flex-wrap: wrap; }
+    .option-row .opt-name, .option-row .opt-add { flex: 1 1 100%; min-width: 0; }
+}
+
+/* --- 모바일: 카드 여백 축소 + 상품 줄을 세로 쌓기 --- */
+@media (max-width: 768px) {
+    .admin-list-card, .product-editor-card { padding: 1.5rem 1.2rem; }
+    .category-mgmt-card, .user-mgmt-card { padding: 1.5rem 1.2rem; }
+
+    .admin-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+}

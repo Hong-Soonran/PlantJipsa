@@ -1,0 +1,571 @@
+/* ============================================================
+   layout.css — 모든 페이지 공통 뼈대: 상단 헤더 / 하단 푸터 / 로그인 모달
+   헤더·푸터·모달의 HTML은 js/ui/layout.js 가 자동으로 만들어 넣습니다.
+   ============================================================ */
+
+/* --- 상단 헤더 (Navigation) --- */
+#navbar {
+    position: fixed;   /* 스크롤해도 화면 위에 고정되어 검색·카테고리·내정보가 항상 보임 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    padding: 0.8rem 0;
+    transition: var(--transition);
+}
+
+#navbar.scrolled {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 0;
+    box-shadow: var(--shadow);
+}
+
+/* --- 투명 헤더(홈 첫 화면) 글자 아웃라인 ---
+   배경 사진과 글자가 겹쳐 잘 안 보이는 문제 해결:
+   흰 배경이 나타나기 전(.scrolled가 아닐 때)에만 글자에 흰 테두리를 둘러 또렷하게.
+   스크롤해서 흰 배경이 깔리면 이 규칙이 자동으로 빠져 테두리가 사라짐. */
+#navbar:not(.scrolled) .nav-categories a,
+#navbar:not(.scrolled) .nav-cart-link,
+#navbar:not(.scrolled) .user-name {
+    text-shadow:
+        1px 1px 0 rgba(255, 255, 255, 0.9),
+        -1px -1px 0 rgba(255, 255, 255, 0.9),
+        1px -1px 0 rgba(255, 255, 255, 0.9),
+        -1px 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+#navbar:not(.scrolled) .dropdown-arrow {
+    text-shadow: none;   /* 작은 화살표는 테두리가 번져 보여 제외 */
+}
+
+/* 헤더 한 줄 구성: 로고 | 카테고리 | 검색 | 장바구니·유저정보 */
+#navbar .container {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;   /* 로고 | 카테고리 | 검색(가변폭) | 우측 */
+    grid-template-areas: "logo cats search actions";
+    align-items: center;
+    column-gap: 1.4rem;
+    max-width: 1400px;   /* 한 줄에 다 들어가도록 헤더는 본문보다 조금 넓게 사용 */
+}
+
+.logo {
+    grid-area: logo;
+    /* 한글 로고용 필기체(펜 손글씨) 폰트 (Nanum Pen Script) */
+    font-family: 'Nanum Pen Script', cursive;
+    font-size: 2.3rem;   /* 한 줄 헤더에 맞게 축소 */
+    letter-spacing: 1px;
+    line-height: 1.1;
+    /* 싱그러운 초록 그라데이션 글자 (식물 느낌) */
+    background: linear-gradient(135deg, #2f6b2f 0%, #4a8f3c 45%, #7bbf5a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #357a35;           /* 그라데이션 미지원 브라우저용 단색 폴백 */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.nav-actions {
+    grid-area: actions;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+}
+
+/* 장바구니 링크(개수 배지 포함) */
+.nav-cart-link {
+    margin-right: 1.5rem;
+    position: relative;
+}
+
+.nav-cart-link .cart-count {
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    position: absolute;
+    top: -10px;
+    right: -15px;
+}
+
+/* 헤더 메뉴 (로고 오른쪽): '식물' 드롭다운 + '테라리움 꾸미기' 2단 구성 */
+.nav-categories {
+    grid-area: cats;
+    justify-self: start;
+    display: flex;
+    flex-wrap: nowrap;            /* 한 줄 유지 */
+    align-items: center;
+    gap: 1.4rem;
+    list-style: none;
+    padding: 0.3rem 0.2rem;
+    /* 주의: 드롭다운이 아래로 펼쳐져야 하므로 overflow를 숨기면 안 됨 */
+}
+
+.nav-categories a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav-categories a:hover { color: var(--primary); }
+
+/* --- '식물' 2단 드롭다운 메뉴 --- */
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0;   /* 마우스가 살짝 벗어나도 메뉴가 닫히지 않게 판정 영역 확보 */
+}
+
+.dropdown-arrow {
+    font-size: 1.1em;
+    color: var(--text-light);
+    transition: transform 0.2s ease;
+}
+
+.nav-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: -0.8rem;
+    min-width: 180px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+    padding: 0.6rem 0;
+    list-style: none;
+    display: none;
+    z-index: 1001;
+}
+
+/* 마우스를 올리거나 키보드 포커스가 있으면 펼침 */
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+    display: block;
+    animation: fadeIn 0.18s ease-out;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.55rem 1.3rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.dropdown-menu a:hover {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+/* 첫 항목(전체 보기) 아래 구분선 */
+.dropdown-menu li:first-child a {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.7rem;
+    font-weight: 600;
+}
+
+/* 테라리움 메뉴에 붙는 NEW 배지 */
+.nav-terrarium-link {
+    position: relative;
+}
+
+.nav-terrarium-link::after {
+    content: 'NEW';
+    position: absolute;
+    top: -8px;
+    right: -24px;
+    background: #f87171;
+    color: white;
+    font-size: 0.6rem;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* --- 상단 검색창 (구글 스타일) --- */
+.nav-search {
+    grid-area: search;
+    justify-self: end;      /* 장바구니 바로 왼쪽에 붙임 */
+    width: 100%;
+    max-width: 380px;
+    min-width: 170px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--white);
+    border: 1px solid #dfe1e5;
+    border-radius: 50px;
+    padding: 0.2rem 0.4rem 0.2rem 1.3rem;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-search:focus-within {
+    border-color: transparent;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+}
+
+.nav-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    padding: 0.55rem 0;
+}
+
+/* 브라우저 기본 검색 X 버튼 숨김 (우리 X 버튼을 따로 둠) */
+.nav-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.nav-search button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    transition: background 0.2s ease;
+}
+
+.nav-search button:hover { background: var(--accent); }
+
+.nav-search .nav-search-go { color: var(--primary); }
+.nav-search .nav-search-go svg { width: 20px; height: 20px; }
+
+.nav-search .nav-search-clear {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 34px;
+    height: 34px;
+}
+
+/* --- 로그인 후 사용자 메뉴 (이름 ▼ 드롭다운) --- */
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.user-name {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.user-name:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.user-dropdown {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem;
+    width: 180px;
+    display: none;
+    flex-direction: column;
+    gap: 0.3rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 1000;
+    margin-top: 0.5rem;
+    animation: fadeIn 0.2s ease;
+}
+
+.user-dropdown a, .user-dropdown button {
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.user-dropdown a:hover, .user-dropdown button:hover {
+    background: var(--bg-light);
+    color: var(--primary);
+}
+
+.user-dropdown hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0.4rem 0;
+}
+
+.user-menu:hover .user-dropdown {
+    display: flex;
+}
+
+/* --- 하단 푸터 (고객지원 + 저작권) --- */
+.site-footer {
+    background: var(--white);
+    padding: 4rem 0 2.5rem;
+    margin-top: 5rem;
+    border-top: 1px solid var(--border);
+}
+
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    text-align: left;
+}
+
+.support-item h4 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.support-item p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.footer-bottom {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-bottom .logo {
+    margin-bottom: 1rem;
+}
+
+.footer-bottom p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* --- 로그인/회원가입 모달 --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    animation: zoomIn 0.3s ease-out;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    transition: var(--transition);
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--primary);
+    transform: rotate(90deg);
+}
+
+.auth-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.auth-tab.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+.auth-step {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.auth-step.active {
+    display: block;
+}
+
+/* ============================================================
+   모바일 (≤768px) — docs/16-모바일-레이아웃-계획.md 의 추천안 구현
+   상단: 컴팩트 헤더 (로고 | 🔍검색버튼 | 장바구니)
+   하단: 고정 탭바 (홈/카테고리/테라리움/주문/내정보)
+   ============================================================ */
+
+/* 모바일 검색 토글 버튼: 평소(PC)에는 숨김 */
+.nav-search-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-search-toggle svg { width: 22px; height: 22px; }
+
+/* 하단 탭바: 평소(PC)에는 숨김 */
+.mobile-tabbar { display: none; }
+
+@media (max-width: 768px) {
+    /* --- 상단 컴팩트 헤더: 로고 | (검색버튼·장바구니·로그인은 우측) 한 줄 --- */
+    .logo { font-size: 1.9rem; }
+    #navbar .container {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "logo actions";
+        column-gap: 0.6rem;
+        padding: 0 1.1rem;
+    }
+
+    /* 카테고리 메뉴는 숨김 (하단 탭바 + 카테고리 페이지의 필터 칩이 대신함) */
+    .nav-categories { display: none; }
+
+    /* 로그인 후 사용자 메뉴도 숨김 (하단 탭바의 '내정보'가 대신함) */
+    .user-menu { display: none; }
+
+    /* 장바구니는 글자를 숨기고 아이콘만 컴팩트하게 */
+    .nav-cart-link { margin-right: 0.9rem; }
+    .nav-cart-link .cart-text { display: none; }
+    .nav-cart-link .material-symbols-outlined { font-size: 1.5rem; }
+    .nav-cart-link .cart-count { top: -6px; right: -10px; }
+
+    /* 검색: 버튼을 누르면 헤더 아래로 펼쳐짐 */
+    .nav-search-toggle { display: inline-flex; }
+
+    .nav-search {
+        display: none;                 /* 평소엔 접혀 있음 */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0 1rem;
+        max-width: none;
+        background: var(--white);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    #navbar.search-open .nav-search { display: flex; }
+
+    .nav-search input { font-size: 16px; }   /* 아이폰 자동 확대 방지 */
+
+    /* --- 하단 고정 탭바 --- */
+    .mobile-tabbar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1500;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+        padding-bottom: env(safe-area-inset-bottom, 0px);   /* 아이폰 홈바 여백 */
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .mobile-tabbar a {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 0.5rem 0 0.55rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--text-light);
+        min-height: 52px;
+    }
+
+    .mobile-tabbar a .tab-ico {
+        font-size: 1.45rem;
+        line-height: 1;
+        vertical-align: baseline;
+    }
+
+    .mobile-tabbar a.active { color: var(--primary); }
+
+    /* 탭바에 가려지지 않게 본문 맨 아래 여백 확보 */
+    body {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* --- 로그인 팝업: 아래에서 올라오는 전체폭 시트 --- */
+    .modal-overlay { align-items: flex-end; }
+
+    .modal-content {
+        max-width: none;
+        border-radius: 22px 22px 0 0;
+        padding: 2.2rem 1.6rem calc(2rem + env(safe-area-inset-bottom, 0px));
+        max-height: 88vh;
+        overflow-y: auto;
+        animation: sheetUp 0.28s ease-out;
+    }
+
+    /* --- 푸터: 세로 나열 + 여백 축소 --- */
+    .site-footer { padding: 2.5rem 0 1.8rem; }
+    .support-grid { gap: 1.6rem; }
+}
+
+@keyframes sheetUp {
+    from { transform: translateY(48px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

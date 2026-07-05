@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물집사 | 관리자 페이지</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="admin-page">
+    <!-- 상단 헤더 · 하단 푸터 · 로그인 모달은 js/ui/layout.js 와 js/ui/auth.js 가 자동으로 넣습니다 -->
+    <!-- 이 페이지는 관리자만 볼 수 있습니다 (js/ui/auth.js의 guard가 검사) -->
+
+    <main class="container page-container">
+        <div class="section-title">
+            <h2>관리자 전용 페이지</h2>
+            <p>상품 판매글을 관리하고 새로운 식물을 등록하세요.</p>
+        </div>
+
+        <div class="admin-layout">
+            <!-- 좌측 메뉴: 관리 항목을 골라 우측에서 개별 관리 (전환 동작: js/pages/admin/admin.js) -->
+            <aside class="admin-sidebar">
+                <button class="admin-nav-item active" data-section="products">상품 관리</button>
+                <button class="admin-nav-item" data-section="categories">카테고리 관리</button>
+                <button class="admin-nav-item" data-section="users">회원 관리</button>
+            </aside>
+
+            <!-- 우측 내용: 좌측에서 선택한 항목만 표시됨 -->
+            <div class="admin-content">
+
+                <!-- ===== 상품 관리 (동작: js/pages/admin/products.js) ===== -->
+                <section id="section-products" class="admin-section active">
+
+                    <!-- (1) 목록 뷰: 등록된 상품을 보고, 새 글쓰기/수정/삭제/판매중지 -->
+                    <div id="product-list-view" class="admin-list-card">
+                        <div class="admin-section-head">
+                            <h3>등록된 상품 목록</h3>
+                            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                                <button type="button" id="compact-storage-btn" class="nav-btn btn-outline" title="이미 저장된 사진들을 한 번에 압축해 저장공간을 확보합니다"><span class="material-symbols-outlined">cleaning_services</span> 저장공간 정리</button>
+                                <button type="button" id="new-product-btn" class="nav-btn btn-primary"><span class="material-symbols-outlined">add</span> 새 상품 글쓰기</button>
+                            </div>
+                        </div>
+                        <div id="admin-product-list">
+                            <!-- 상품 줄은 js/pages/admin/products.js가 채웁니다 -->
+                        </div>
+                        <div id="admin-pagination" class="pagination"></div>
+                    </div>
+
+                    <!-- (2) 작성/수정 뷰: 게시물 작성하듯 상품 페이지를 만드는 화면 -->
+                    <div id="product-editor-view" class="product-editor-card" style="display: none;">
+                        <div class="admin-section-head">
+                            <h3 id="admin-form-title">새 상품 등록</h3>
+                            <button type="button" id="back-to-list-btn" class="nav-btn btn-outline"><span class="material-symbols-outlined">arrow_back</span> 목록으로</button>
+                        </div>
+                        <p class="form-hint" style="margin-bottom: 1.5rem;">아래는 실제 상품 페이지와 비슷한 구성입니다. 왼쪽에 사진, 오른쪽에 기본 정보를 넣고, 맨 아래 본문에 상세 설명을 게시물처럼 작성하세요.</p>
+                        <form id="add-flower-form" class="product-editor-form">
+                            <!-- 상단: 상세페이지의 (왼쪽 갤러리 + 오른쪽 정보) 구성을 따름 -->
+                            <div class="editor-top">
+                                <div class="editor-gallery">
+                                    <label>상품 이미지 (여러 개 선택 가능)</label>
+                                    <input type="file" id="flower-images-input" multiple accept="image/*">
+                                    <div id="image-preview-container" style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;"></div>
+                                </div>
+                                <div class="editor-info">
+                                    <div class="form-group">
+                                        <label>상품명</label>
+                                        <input type="text" id="flower-name" required placeholder="예: 빈티지 핑크 로즈">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>가격 (원)</label>
+                                            <input type="number" id="flower-price" required placeholder="45000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>카테고리</label>
+                                            <select id="flower-category">
+                                                <!-- 카테고리 옵션은 '카테고리 관리' 목록으로 자동 생성됩니다 -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>세부 분류 (선택)</label>
+                                        <input type="text" id="flower-group" placeholder="예: 몬스테라 / 고무나무 / 베고니아 / 다육">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>판매 옵션 (선택)</label>
+                                        <p class="form-hint">크기·구성 등 선택지를 추가하면 상세페이지에서 고객이 고를 수 있습니다. 추가금액은 기본 가격에 더해집니다. 옵션을 추가하지 않으면 기본 가격으로만 판매됩니다.</p>
+                                        <div id="option-rows">
+                                            <!-- 옵션 행은 js/pages/admin/products.js가 추가합니다 -->
+                                        </div>
+                                        <button type="button" id="add-option-btn" class="nav-btn btn-outline" style="margin-top: 0.5rem;">+ 옵션 추가</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 하단: 상세페이지 본문(상품 정보 탭)에 해당하는 에디터 (동작: js/pages/admin/editor.js) -->
+                            <div class="editor-detail">
+                                <label>상세 설명 (상품 페이지 본문)</label>
+                                <p class="form-hint">굵게·기울임과 이미지·동영상을 넣어 게시물처럼 작성할 수 있습니다. 동영상은 유튜브 등 URL을 권장합니다(파일 업로드는 용량이 커서 저장이 안 될 수 있어요).</p>
+                                <div class="editor-toolbar">
+                                    <button type="button" class="ed-btn" data-cmd="bold" title="굵게"><b>B</b></button>
+                                    <button type="button" class="ed-btn" data-cmd="italic" title="기울임"><i>I</i></button>
+                                    <span class="ed-sep"></span>
+                                    <button type="button" class="ed-btn" id="ed-img-url"><span class="material-symbols-outlined">image</span> 이미지 URL</button>
+                                    <button type="button" class="ed-btn" id="ed-img-file"><span class="material-symbols-outlined">upload</span> 이미지 업로드</button>
+                                    <span class="ed-sep"></span>
+                                    <button type="button" class="ed-btn" id="ed-vid-url"><span class="material-symbols-outlined">movie</span> 동영상 URL</button>
+                                    <button type="button" class="ed-btn" id="ed-vid-file"><span class="material-symbols-outlined">upload</span> 동영상 업로드</button>
+                                </div>
+                                <div id="flower-detail-editor" class="rich-editor" contenteditable="true" data-placeholder="여기에 상세 설명을 작성하세요..."></div>
+                                <input type="file" id="ed-img-input" accept="image/*" hidden>
+                                <input type="file" id="ed-vid-input" accept="video/*" hidden>
+                            </div>
+
+                            <p class="form-hint">처음 등록하는 상품은 <b>비공개(임시저장)</b>로 저장됩니다. 목록이나 상품 페이지에서 <b>공개하기</b>를 눌러야 손님에게 보입니다.</p>
+                            <button type="submit" class="nav-btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.05rem;">판매글 게시하기</button>
+                        </form>
+                    </div>
+
+                </section>
+
+                <!-- ===== 카테고리 관리 (동작: js/pages/admin/categories.js) ===== -->
+                <section id="section-categories" class="admin-section">
+                    <div class="category-mgmt-card">
+                        <h3>카테고리 관리</h3>
+                        <p>상품 분류(카테고리)를 추가·삭제하고, 각 줄 왼쪽의 손잡이 아이콘을 끌어 순서를 바꿀 수 있습니다. 변경하면 상단 메뉴와 필터, 상품 등록 폼에 바로 반영됩니다.</p>
+                        <form id="add-category-form" class="category-add-form">
+                            <input type="text" id="new-category-name" placeholder="새 카테고리 이름 (예: 공기정화식물)" required>
+                            <button type="submit" class="nav-btn btn-primary">카테고리 추가</button>
+                        </form>
+                        <div id="admin-category-list">
+                            <!-- 카테고리 줄은 js/pages/admin/categories.js가 채웁니다 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== 회원 관리 (동작: js/pages/admin/users.js) ===== -->
+                <section id="section-users" class="admin-section">
+                    <div class="user-mgmt-card">
+                        <h3>회원 관리</h3>
+                        <p>가입된 회원들의 정보를 확인하고 관리합니다.</p>
+                        <div class="table-responsive">
+                            <table class="user-table">
+                                <thead>
+                                    <tr>
+                                        <th>이름</th>
+                                        <th>이메일</th>
+                                        <th>주소</th>
+                                        <th>상태</th>
+                                        <th>가입일</th>
+                                        <th>관리</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-user-list">
+                                    <!-- 회원 줄은 js/pages/admin/users.js가 채웁니다 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 공통 스크립트 (순서 중요! 자세한 설명: docs/15-모듈-구조.md) -->
+    <script src="js/core/seed.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/products.js"></script>
+    <script src="js/ui/layout.js"></script>
+    <script src="js/ui/auth.js"></script>
+    <!-- 이 페이지 전용 스크립트 -->
+    <script src="js/pages/admin/admin.js"></script>
+    <script src="js/pages/admin/products.js"></script>
+    <script src="js/pages/admin/editor.js"></script>
+    <script src="js/pages/admin/categories.js"></script>
+    <script src="js/pages/admin/users.js"></script>
+</body>
+</html>

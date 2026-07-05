@@ -1,0 +1,13 @@
+# Backups
+_backups/
+
+# IDE and tool configs
+.claude/
+.gemini/
+.vscode/
+.idea/
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

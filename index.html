@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- ============================================================
+         index.html — 자동 이동 안내판
+         시작 페이지는 home.html 입니다. 이 파일은 예전 주소(index.html)로
+         들어온 방문자와, 웹서버가 기본으로 여는 파일(index.html) 관례를 위해
+         home.html 로 자동 이동만 시켜줍니다. 내용을 여기에 추가하지 마세요.
+         ============================================================ -->
+    <title>식물집사</title>
+    <script>
+        // 예전 주소(index.html?category=... / ?q=...)로 들어온 경우도
+        // 알맞은 새 페이지로 보내줌
+        (function () {
+            var p = new URLSearchParams(location.search);
+            if (p.get('category') || p.get('q')) {
+                location.replace('category.html' + location.search);
+            } else {
+                location.replace('home.html');
+            }
+        })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=home.html">
+</head>
+<body>
+    <p style="font-family: sans-serif; padding: 2rem;">
+        홈으로 이동 중입니다... 자동으로 이동하지 않으면 <a href="home.html">여기</a>를 눌러주세요.
+    </p>
+</body>
+</html>

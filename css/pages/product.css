@@ -1,0 +1,356 @@
+/* ============================================================
+   product.css — 상품 상세 페이지(product.html) 전용 스타일
+   (사진 갤러리, 상품 정보, 구매 버튼, 정보 탭, 관리자 버튼 줄)
+   ============================================================ */
+
+.product-page {
+    padding-top: calc(var(--header-offset) + 1rem);   /* 고정 헤더에 가려지지 않게 여유를 둠 */
+}
+
+.product-layout {
+    display: flex;
+    gap: 5rem;
+    margin-bottom: 5rem;
+}
+
+/* --- 왼쪽: 사진 갤러리 --- */
+.product-gallery {
+    flex: 1;
+    min-width: 0;          /* 좁아질 때 칸이 줄어들 수 있게 (넘쳐서 잘리는 것 방지) */
+}
+
+.gallery-main-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;   /* 사진 박스를 정사각형으로 고정 */
+    max-height: 56vh;      /* 아래 썸네일까지 한 화면에 보이도록 */
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    cursor: grab;
+    user-select: none;
+}
+
+.gallery-slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.gallery-slider-track img {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    display: block;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* 좌우 넘김 화살표 */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.nav-arrow:hover {
+    background: var(--white);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.nav-arrow.prev { left: 1.5rem; }
+.nav-arrow.next { right: 1.5rem; }
+
+.gallery-thumbnails {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.thumb-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.thumb-img:hover, .thumb-img.active {
+    opacity: 1;
+    border-color: var(--primary);
+}
+
+/* --- 오른쪽: 상품 정보 --- */
+.product-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-details .category-tag {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: var(--secondary);
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 5px;
+    margin-bottom: 0.6rem;
+}
+
+.product-details h1 {
+    font-size: 1.7rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-details .price {
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.8rem;
+}
+
+.option-group {
+    margin-bottom: 1rem;
+}
+
+.option-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.option-group select, .quantity-control {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: fit-content;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: var(--white);
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.qty-val {
+    font-weight: 600;
+}
+
+/* 총 합계 금액 박스 */
+.total-price-box {
+    background: var(--accent);
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-price-box span {
+    font-weight: 600;
+}
+
+.total-price-box .total-val {
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* --- 구매 버튼 묶음 (2줄 배치) --- */
+.buy-actions { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.buy-row-primary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.7rem; }      /* 선물하기 | 구매하기 */
+.buy-row-secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; } /* 찜하기 | 문의 | 장바구니 */
+
+.buy-actions .nav-btn {
+    padding: 0.9rem 0.4rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.buy-row-primary .nav-btn { font-size: 1.05rem; }
+.buy-row-secondary .nav-btn { font-size: 0.92rem; }
+
+/* 구매하기: 눈에 띄는 초록 CTA */
+.btn-buy { background: #3f9d4f; color: #fff; border: none; }
+.btn-buy:hover { background: #348641; }
+
+/* 선물하기: 흰 배경 + 옅은 테두리 */
+.buy-gift { background: var(--white); border: 1px solid #cdd5cd; color: var(--text); }
+.buy-gift:hover { border-color: var(--primary); color: var(--primary); }
+
+/* 찜하기 / 문의 / 장바구니: 가벼운 보조 버튼 */
+.btn-ghost { background: var(--white); border: 1px solid #e3e6e3; color: var(--text-light); }
+.btn-ghost:hover { background: var(--bg-light); color: var(--text); }
+.btn-ghost.active { color: #e2557a; border-color: #f3c4d1; }   /* 찜 완료(하트) 상태 */
+
+/* 판매 일시중지 안내 문구 */
+.pause-note {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: #c0392b;
+    text-align: center;
+}
+
+/* --- 관리자 전용 버튼 줄 (관리자로 로그인 시 상세페이지 상단) --- */
+.product-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.8rem;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.product-admin-actions .admin-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: auto;
+}
+
+.product-admin-actions .nav-btn { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+/* --- 상품 정보 / 배송 정보 탭 --- */
+.info-tabs {
+    margin-top: 5rem;
+}
+
+.tab-headers {
+    display: flex;
+    gap: 3rem;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    padding: 1rem 0;
+    background: none;
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    opacity: 1;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+}
+
+.tab-pane {
+    display: none;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.info-content {
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* 상세 본문에 들어간 서식/미디어가 영역을 넘지 않도록 */
+#detail-text img, #detail-text video, #detail-text iframe { max-width: 100%; border-radius: 8px; }
+
+/* --- 좁은 화면 --- */
+@media (max-width: 992px) {
+    .product-layout {
+        flex-direction: column;
+        gap: 3rem;
+    }
+}
+
+/* --- 모바일: 하단 고정 구매바 (찜 | 장바구니 | 구매하기) --- */
+@media (max-width: 768px) {
+    /* 상세 페이지에서는 하단 탭바 대신 구매바를 보여줌 */
+    body.product-page .mobile-tabbar { display: none; }
+    body.product-page { padding-bottom: 0; }
+    .product-page { padding-bottom: 7.5rem; }   /* 구매바에 본문이 가려지지 않게 */
+
+    .product-layout { gap: 2rem; margin-bottom: 3rem; }
+    .product-details h1 { font-size: 1.45rem; }
+    .info-tabs { margin-top: 3rem; }
+    .tab-headers { gap: 2rem; }
+
+    /* 구매 버튼 묶음을 화면 아래에 고정된 한 줄 바로 변경 */
+    .buy-actions {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1500;
+        margin: 0;
+        padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+        background: var(--white);
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.5fr;   /* 찜 | 장바구니 | 구매하기(넓게) */
+        gap: 0.6rem;
+    }
+
+    /* 두 줄 묶음을 풀어서 버튼들이 위 grid에 바로 배치되게 함 */
+    .buy-row-primary, .buy-row-secondary { display: contents; }
+
+    /* 한 줄 구매바에는 핵심 3개만: 선물하기·문의는 PC에서만 표시 */
+    #gift-btn, #inquiry-btn { display: none; }
+
+    /* 배치 순서: 찜 → 장바구니 → 구매하기 */
+    #wish-btn { order: 1; }
+    #add-to-cart-btn { order: 2; }
+    #buy-now-btn { order: 3; }
+
+    .buy-actions .nav-btn { padding: 0.85rem 0.3rem; font-size: 0.92rem; }
+}

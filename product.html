@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물집사 | 상품 상세 정보</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="product-page">
+    <!-- 상단 헤더 · 하단 푸터 · 로그인 모달은 js/ui/layout.js 와 js/ui/auth.js 가 자동으로 넣습니다 -->
+
+    <main class="container">
+        <!-- 상품 사진/정보는 js/pages/product.js가 URL의 ?id= 값으로 채웁니다 -->
+        <div class="product-layout" id="product-layout">
+            <div style="text-align: center; width: 100%; padding: 5rem;">상품 정보를 불러오는 중입니다...</div>
+        </div>
+
+        <div class="info-tabs">
+            <div class="tab-headers">
+                <button class="tab-btn active" data-tab="details">상품 정보</button>
+                <button class="tab-btn" data-tab="shipping">배송 정보</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- 상품 정보 탭: 상세 설명(detail)이 여기 표시됨 -->
+                <div class="tab-pane active" id="details">
+                    <div class="info-content" id="detail-text">
+                        상품의 상세 설명이 여기에 표시됩니다.
+                    </div>
+                </div>
+
+                <!-- 배송 정보 탭 -->
+                <div class="tab-pane" id="shipping">
+                    <div class="info-content">
+                        <h3>배송 및 반품 안내</h3>
+                        <br>
+                        <p><strong>배송 업체:</strong> 식물집사 전담 배송팀 및 우체국 택배</p>
+                        <p><strong>배송비:</strong> 50,000원 이상 구매 시 무료 배송 (미만 시 3,000원)</p>
+                        <p><strong>배송 기간:</strong> 주문 후 1-3일 이내 (새벽 배송 가능 지역은 다음 날 오전 도착)</p>
+                        <br>
+                        <p>생화·식물의 특성상 단순 변심에 의한 반품은 불가합니다. 단, 수령 당시 상품의 상태에 문제가 있을 경우 24시간 이내에 사진과 함께 고객센터로 연락 주시면 신속하게 재배송 또는 환불 처리를 도와드립니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 공통 스크립트 (순서 중요! 자세한 설명: docs/15-모듈-구조.md) -->
+    <script src="js/core/seed.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/products.js"></script>
+    <script src="js/ui/layout.js"></script>
+    <script src="js/ui/auth.js"></script>
+    <!-- 이 페이지 전용 스크립트 -->
+    <script src="js/pages/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* ============================================================
+   main.css — 사이트 스타일 묶음 파일
+   각 HTML은 이 파일 하나만 <link>로 연결하면 됩니다.
+   실제 스타일은 아래 파일들에 나뉘어 있습니다. (읽는 순서 = 적용 순서)
+
+   base.css        : 색상 변수·글꼴·공통 버튼/폼 (사이트 전체 기본)
+   layout.css      : 상단 헤더·하단 푸터·로그인 모달 (모든 페이지 공통 뼈대)
+   components.css  : 상품 카드·페이지 번호 등 여러 페이지 공용 부품
+   pages/*.css     : 각 페이지 전용 스타일 (파일 이름 = 페이지 이름)
+                     페이지 전용 클래스만 쓰므로 함께 불러도 서로 겹치지 않음
+   ============================================================ */
+
+@import url('base.css');
+@import url('layout.css');
+@import url('components.css');
+@import url('pages/home.css');
+@import url('pages/category.css');
+@import url('pages/product.css');
+@import url('pages/cart.css');
+@import url('pages/orders.css');
+@import url('pages/profile.css');
+@import url('pages/admin.css');
+@import url('pages/terrarium.css');

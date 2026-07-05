@@ -1,0 +1,103 @@
+/* ============================================================
+   cart.css — 장바구니 페이지(cart.html) 전용 스타일
+   ============================================================ */
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3rem;
+}
+
+.cart-table th {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.cart-table td {
+    padding: 2rem 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cart-item-info img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* 우측 하단 결제 요약 카드 */
+.cart-summary {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.summary-total {
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* --- 모바일: 표(table)를 상품별 카드로 변신 ---
+   표는 좁은 화면에서 옆으로 넘치므로, 줄(tr) 하나를 카드 한 장처럼 보여줌.
+   각 값 앞의 이름표(옵션/수량/소계)는 JS가 붙인 data-label 속성에서 나옴. */
+@media (max-width: 768px) {
+    .cart-table { margin-bottom: 2rem; }
+    .cart-table thead { display: none; }
+
+    .cart-table tr {
+        display: block;
+        background: var(--white);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 1.1rem 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .cart-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.45rem 0;
+        border-bottom: none;
+    }
+
+    /* 값 앞에 이름표 표시 (옵션 / 수량 / 소계) */
+    .cart-table td[data-label]::before {
+        content: attr(data-label);
+        font-size: 0.82rem;
+        color: var(--text-light);
+        font-weight: 600;
+    }
+
+    .cart-col-product { padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .cart-item-info { gap: 1rem; }
+    .cart-item-info img { width: 64px; height: 64px; }
+
+    .cart-col-actions { justify-content: flex-end; padding-top: 0.6rem; }
+    .cart-col-actions .nav-btn { padding: 0.5rem 1.1rem; font-size: 0.85rem; }
+
+    /* 결제 요약은 전체폭 카드로 */
+    .cart-summary { max-width: none; margin-left: 0; padding: 1.6rem 1.4rem; }
+}

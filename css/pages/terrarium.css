@@ -1,0 +1,456 @@
+/* ============================================================
+   terrarium.css — 가상 테라리움 페이지(terrarium.html) 전용 스타일
+   (어두운 작업실 분위기: 좌측 식물 고르기 / 중앙 유리 항아리 / 우측 편집기)
+
+   ※ 참고: 과거 style.css 병합 사고로 이 페이지의 스타일이 유실되어
+      2026-07-05 리팩토링 때 전체를 새로 작성했습니다.
+   ============================================================ */
+
+/* --- 페이지 전체: 어두운 밤 정원 배경 --- */
+body.terrarium-page-body {
+    background: radial-gradient(1200px 700px at 50% -10%, #16281c 0%, #0d1410 55%, #090d0a 100%);
+    min-height: 100vh;
+    color: #e2e8f0;
+}
+
+/* --- 3단 작업 공간: 식물 고르기 | 항아리 | 편집기 --- */
+.terrarium-workspace {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) 300px;
+    gap: 1.5rem;
+    align-items: start;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: calc(var(--header-offset) + 1rem) 2rem 3rem;   /* 고정 헤더 높이만큼 내려서 시작 */
+}
+
+/* --- 좌/우 패널 공통 (어두운 유리 카드) --- */
+.terrarium-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+    max-height: calc(100vh - 12rem);
+    overflow-y: auto;
+}
+
+.panel-header {
+    margin-bottom: 1.2rem;
+}
+
+.panel-header h2 {
+    font-size: 1.25rem;
+    color: #e8f0e9;
+    margin-bottom: 0.3rem;
+}
+
+.panel-header p {
+    font-size: 0.82rem;
+    color: #8fa396;
+    line-height: 1.5;
+}
+
+/* --- 좌측: 식물 라이브러리 (클릭해서 항아리에 추가) --- */
+.plant-grid-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+}
+
+.picker-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 0.7rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+}
+
+.picker-card:hover {
+    border-color: var(--primary);
+    background: rgba(125, 142, 126, 0.12);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.picker-preview {
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 65%, rgba(125, 142, 126, 0.18), rgba(0, 0, 0, 0.25));
+    border-radius: 10px;
+    padding: 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.picker-preview svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.picker-info h3 {
+    font-size: 0.92rem;
+    color: #e8f0e9;
+    line-height: 1.3;
+}
+
+.picker-info span {
+    font-size: 0.72rem;
+    color: #7d9184;
+    letter-spacing: 0.4px;
+}
+
+/* --- 중앙: 항아리 캔버스 --- */
+.terrarium-canvas-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.canvas-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.canvas-title h1 {
+    font-size: 2.2rem;
+    color: #f1f7f2;
+    margin-bottom: 0.4rem;
+}
+
+.canvas-title p {
+    font-size: 0.9rem;
+    color: #8fa396;
+}
+
+.terrarium-container {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    transition: box-shadow 0.6s ease;
+}
+
+/* 유리 항아리 (둥근 유리구) */
+.terrarium-glass-jar {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    background:
+        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 28%, transparent 45%),
+        radial-gradient(circle at 50% 115%, rgba(50, 74, 56, 0.55) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 60%, rgba(255, 255, 255, 0.07) 100%);
+    box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.35),
+        0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* 유리 반사광 (좌상단 하이라이트) */
+.jar-gloss {
+    position: absolute;
+    top: 7%;
+    left: 12%;
+    width: 30%;
+    height: 18%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+    transform: rotate(-28deg);
+    pointer-events: none;
+    z-index: 60;
+}
+
+/* 안개 효과 (버튼으로 켜고 끔) */
+.mist-layer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(215, 228, 220, 0.4) 0%, rgba(226, 236, 230, 0.22) 35%, transparent 65%);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.mist-layer.active { opacity: 1; }
+
+/* 은은한 햇살 효과 (버튼으로 켜고 끔) */
+.sunbeam-layer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 250, 220, 0.18) 42%, rgba(255, 250, 220, 0.28) 50%, rgba(255, 250, 220, 0.14) 58%, transparent 72%);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.sunbeam-layer.active { opacity: 1; }
+
+/* 식물이 배치되는 내부 공간 */
+.jar-inner-space {
+    position: absolute;
+    inset: 0;
+}
+
+/* 바닥 흙 */
+.terrarium-base-soil {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 4%;
+    height: 22%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 50% 20%, #4a3a2c 0%, #382a1f 45%, #241a12 100%);
+    box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.06);
+    z-index: 1;
+}
+
+/* 장식용 돌멩이들 */
+.deco-rock {
+    position: absolute;
+    border-radius: 45% 55% 50% 50%;
+    background: radial-gradient(circle at 35% 30%, #7b807c, #565b58 60%, #3d413e 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    z-index: 5;
+}
+
+.rock-1 { width: 13%; height: 9%;  left: 24%; bottom: 16%; }
+.rock-2 { width: 9%;  height: 7%;  left: 60%; bottom: 14%; transform: rotate(15deg); }
+.rock-3 { width: 6%;  height: 5%;  left: 46%; bottom: 12%; transform: rotate(-10deg); }
+
+/* --- 배치된 식물 (terrarium.js가 동적으로 추가) --- */
+.placed-plant {
+    position: absolute;
+    width: 36%;
+    aspect-ratio: 1 / 1;
+    cursor: grab;
+    transform: translate(-50%, -50%);   /* 실제 위치/크기/회전은 JS가 덮어씀 */
+}
+
+.placed-plant svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+    pointer-events: none;   /* 클릭/드래그 판정은 래퍼(div)가 담당 */
+}
+
+/* 클릭/드래그 판정용 투명 레이어 */
+.placed-plant .drag-handle {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+}
+
+.placed-plant.selected .drag-handle {
+    outline: 2px dashed rgba(164, 191, 167, 0.9);
+    outline-offset: 4px;
+    background: rgba(125, 142, 126, 0.08);
+}
+
+.placed-plant.dragging {
+    cursor: grabbing;
+    opacity: 0.9;
+}
+
+.placed-plant.pop-in {
+    animation: plantPopIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes plantPopIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- 우측: 편집기 / 배경 설정 --- */
+.control-section {
+    margin-bottom: 1.4rem;
+}
+
+.control-group {
+    margin-bottom: 1.1rem;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #9fb3a5;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+/* 슬라이더 (크기/회전) */
+.range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.range-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.range-val {
+    min-width: 48px;
+    text-align: right;
+    font-size: 0.82rem;
+    color: #cbd5cf;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 작은 조작 버튼 (앞으로/뒤로/반전/삭제) */
+.btn-row-flex {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5cf;
+    border-radius: 10px;
+    padding: 0.6rem 0.4rem;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    border-color: var(--primary);
+    color: #e8f0e9;
+    background: rgba(125, 142, 126, 0.15);
+}
+
+.control-btn.danger:hover {
+    border-color: #f87171;
+    color: #fecaca;
+    background: rgba(248, 113, 113, 0.12);
+}
+
+/* 환경 연출 토글 (안개/햇살) */
+.toggle-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.toggle-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #64748b;
+    border-radius: 10px;
+    padding: 0.6rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+    color: #e2e8f0;
+    border-color: rgba(255,255,255,0.15);
+}
+
+.toggle-btn.active {
+    background: rgba(125, 142, 126, 0.2);
+    border-color: var(--primary);
+    color: #a4bfa7;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(125, 142, 126, 0.15);
+}
+
+/* 조명 테마 선택 */
+.theme-select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.theme-select option {
+    background: #0d120e;
+    color: #e2e8f0;
+}
+
+/* 하단 실행 버튼들 (AI 정렬 / 비우기 / 사진 저장) */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.8rem;
+}
+
+.action-buttons .nav-btn {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 12px;
+}
+
+.action-buttons .btn-outline {
+    color: #a4bfa7;
+    border-color: rgba(164, 191, 167, 0.4);
+}
+
+.action-buttons .btn-outline:hover {
+    border-color: var(--primary);
+    background: rgba(125, 142, 126, 0.12);
+}
+
+/* --- 조명 테마 (테라리움 주변 은은한 빛) --- */
+.terrarium-container.theme-forest-morning {
+    box-shadow: 0 0 120px 10px rgba(150, 210, 160, 0.18);
+}
+
+.terrarium-container.theme-mystic-dawn {
+    box-shadow: 0 0 120px 10px rgba(147, 112, 219, 0.2);
+}
+
+.terrarium-container.theme-sunset-glow {
+    box-shadow: 0 0 120px 10px rgba(255, 160, 90, 0.2);
+}
+
+.terrarium-container.theme-midnight-garden {
+    box-shadow: 0 0 120px 10px rgba(70, 110, 190, 0.18);
+}
+
+/* --- 좁은 화면: 세로로 쌓기 --- */
+@media (max-width: 1024px) {
+    .terrarium-workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow-y: visible;
+        gap: 1.5rem;
+    }
+    .terrarium-panel {
+        max-height: 450px;
+    }
+    .terrarium-container {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+}
+
+/* --- 모바일: 버튼을 엄지로 누르기 좋은 크기로 --- */
+@media (max-width: 768px) {
+    .terrarium-workspace { padding-left: 1.1rem; padding-right: 1.1rem; }
+    .control-btn, .toggle-btn { min-height: 44px; }
+    .theme-select { min-height: 44px; }
+    .canvas-title h1 { font-size: 1.7rem; }
+}

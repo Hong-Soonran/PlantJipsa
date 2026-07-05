@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물집사 | 내 정보 수정</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="profile-page">
+    <!-- 상단 헤더 · 하단 푸터 · 로그인 모달은 js/ui/layout.js 와 js/ui/auth.js 가 자동으로 넣습니다 -->
+    <!-- 이 페이지는 로그인한 회원만 볼 수 있습니다 (js/ui/auth.js의 guard가 검사) -->
+
+    <main class="container page-container" style="max-width: 800px;">
+        <div class="section-title">
+            <h2>회원 정보 수정</h2>
+            <p>개인 정보를 안전하게 관리하고 수정할 수 있습니다.</p>
+        </div>
+
+        <div class="form-card">
+            <form id="profile-edit-form" class="auth-form">
+                <div class="form-group">
+                    <label>이름</label>
+                    <input type="text" id="profile-name" required>
+                </div>
+                <div class="form-group">
+                    <label>이메일 (변경 시 재인증 필요)</label>
+                    <input type="email" id="profile-email" required>
+                </div>
+                <div class="form-group">
+                    <label>새 비밀번호 (변경할 경우만 입력)</label>
+                    <input type="password" id="profile-password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>주소</label>
+                    <input type="text" id="profile-address">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="nav-btn btn-primary" style="flex: 2;">정보 저장하기</button>
+                    <button type="button" class="nav-btn btn-outline" style="flex: 1;" onclick="location.href='home.html'">취소</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- 공통 스크립트 (순서 중요! 자세한 설명: docs/15-모듈-구조.md) -->
+    <script src="js/core/seed.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/products.js"></script>
+    <script src="js/ui/layout.js"></script>
+    <script src="js/ui/auth.js"></script>
+    <!-- 이 페이지 전용 스크립트 -->
+    <script src="js/pages/profile.js"></script>
+</body>
+</html>

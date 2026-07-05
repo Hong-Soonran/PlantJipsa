@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물집사 | 주문 내역</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="orders-page">
+    <!-- 상단 헤더 · 하단 푸터 · 로그인 모달은 js/ui/layout.js 와 js/ui/auth.js 가 자동으로 넣습니다 -->
+    <!-- 이 페이지는 로그인한 회원만 볼 수 있습니다 (js/ui/auth.js의 guard가 검사) -->
+
+    <main class="container page-container" style="max-width: 900px;">
+        <div class="section-title">
+            <h2>주문 내역</h2>
+            <p>그동안 주문하신 소중한 식물들을 확인하세요.</p>
+        </div>
+
+        <div id="order-list">
+            <!-- 주문 카드는 js/pages/orders.js가 채웁니다 -->
+        </div>
+
+        <div id="empty-orders" style="display: none; text-align: center; padding: 5rem;">
+            <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 2rem;">아직 주문 내역이 없습니다.</p>
+            <a href="category.html" class="nav-btn btn-primary">쇼핑하러 가기</a>
+        </div>
+    </main>
+
+    <!-- 공통 스크립트 (순서 중요! 자세한 설명: docs/15-모듈-구조.md) -->
+    <script src="js/core/seed.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/products.js"></script>
+    <script src="js/ui/layout.js"></script>
+    <script src="js/ui/auth.js"></script>
+    <!-- 이 페이지 전용 스크립트 -->
+    <script src="js/pages/orders.js"></script>
+</body>
+</html>

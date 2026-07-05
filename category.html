@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물집사 | 전체 상품</title>
+    <meta name="description" content="식물집사의 상품을 카테고리별로 둘러보세요.">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="category-page">
+    <!-- 상단 헤더 · 하단 푸터 · 로그인 모달은 js/ui/layout.js 와 js/ui/auth.js 가 자동으로 넣습니다 -->
+    <!-- 사용법: category.html               → 전체 상품
+                category.html?category=xxx  → 그 카테고리만 (xxx = 카테고리 내부 id)
+                category.html?q=검색어       → 검색 결과 -->
+
+    <main id="shop" class="container page-container">
+        <div class="section-title">
+            <h2 id="shop-title">전체 상품</h2>
+            <p>해당 분류의 상품을 모아 보여드려요.</p>
+        </div>
+
+        <!-- 카테고리 필터 버튼 (js/pages/category.js가 카테고리 데이터로 자동 생성) -->
+        <div class="category-filter" id="category-filter"></div>
+
+        <div class="product-grid" id="product-grid">
+            <!-- 상품 카드는 js/pages/category.js가 채웁니다 -->
+        </div>
+
+        <!-- 상품이 많을 때 페이지로 나눠 보여줌 (자동 생성) -->
+        <div class="pagination" id="category-pagination"></div>
+    </main>
+
+    <!-- 공통 스크립트 (순서 중요! 자세한 설명: docs/15-모듈-구조.md) -->
+    <script src="js/core/seed.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/products.js"></script>
+    <script src="js/ui/layout.js"></script>
+    <script src="js/ui/auth.js"></script>
+    <script src="js/ui/catalog.js"></script>
+    <!-- 이 페이지 전용 스크립트 -->
+    <script src="js/pages/category.js"></script>
+</body>
+</html>
